@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>한국 언론의 딥페이크 담론 변화</title>
+</head>
+
+<body bgcolor="#F3F5F8">
+
+<table width="90%" align="center" bgcolor="white"
+       cellpadding="25">
+<tr><td>
+
+<table width="100%" bgcolor="#14243D" cellpadding="35">
+<tr><td>
+<font color="white">
+<p>디지털인문학응용 기말 프로젝트 | 최한나</p>
+<h1>사회적 사건에 따른<br>
+한국 언론의 딥페이크 담론 변화 분석</h1>
+<p>2024.01.01 ~ 2026.11.30</p>
+<p>BIGKinds 뉴스 데이터를 활용한 텍스트 분석</p>
+</font>
+</td></tr>
+</table>
+
+<p>
+<a href="#overview">연구 개요</a> |
+<a href="#data">데이터</a> |
+<a href="#trend">보도량</a> |
+<a href="#keyword">키워드</a> |
+<a href="#ngram">N-gram</a> |
+<a href="#word2vec">Word2Vec</a> |
+<a href="#sentiment">감정 분석</a> |
+<a href="#context">기사 맥락</a> |
+<a href="#conclusion">결론</a>
+</p>
+
+<hr>
+
+<h2 id="overview">01. 연구 개요</h2>
+
+<table width="100%" bgcolor="#EAF0F7" cellpadding="20">
+<tr align="center">
+<td><h1>28,298</h1>전처리 완료 기사</td>
+<td><h1>13,955</h1>핵심 분석 기사</td>
+<td><h1>35개월</h1>분석 기간</td>
+<td><h1>8개</h1>분석 시기</td>
+</tr>
+</table>
+
+<h3>연구 목적</h3>
+<p>
+한국 언론에서 딥페이크가 어떠한 사회적 문제와 연결되어
+보도되는지 알아보고, 주요 사회적 사건 전후에
+그 보도 맥락이 어떻게 달라지는지 분석한다.
+</p>
+
+<h3>연구 질문</h3>
+<ol>
+<li>딥페이크 관련 보도량은 시기별로 어떻게 변화하는가?</li>
+<li>사회적 사건에 따라 핵심 키워드와 연관 단어는 어떻게 달라지는가?</li>
+<li>감정 분석 모델은 딥페이크 뉴스의 특성을 적절히 반영하는가?</li>
+</ol>
+
+<hr>
+
+<h2 id="data">02. 데이터 수집 및 전처리</h2>
+
+<p>데이터 출처: 한국언론진흥재단 BIGKinds</p>
+
+<ol>
+<li>뉴스 데이터 수집 및 통합</li>
+<li>중복 기사와 분석 제외 기사 처리</li>
+<li>딥페이크 직접 언급 기사 선별</li>
+<li>단어 표기 통일</li>
+<li>Okt 형태소 분석 및 명사 추출</li>
+<li>불용어 제거 및 복합명사 보정</li>
+<li>주요 사회적 사건에 따른 8개 시기 구분</li>
+</ol>
+
+<p>
+전처리 완료 기사 28,298건 중 딥페이크를 직접 언급한
+13,955건(49.31%)을 핵심 텍스트 분석 대상으로 선정하였다.
+</p>
+
+<h3>시기 구분</h3>
+
+<table border="1" cellpadding="10" width="100%">
+<tr bgcolor="#EAF0F7">
+<th>시기</th><th>기간</th><th>사회적 맥락</th><th>기사 수</th>
+</tr>
+<tr><td>A</td><td>2024.01~07</td><td>공론화 이전</td><td>1,230</td></tr>
+<tr><td>B</td><td>2024.08~09</td><td>성범죄 공론화</td><td>5,745</td></tr>
+<tr><td>C</td><td>2024.10~2025.03</td><td>공론화 이후 대응</td><td>2,815</td></tr>
+<tr><td>D</td><td>2025.04~06</td><td>대통령 선거</td><td>931</td></tr>
+<tr><td>E</td><td>2025.07~12</td><td>대통령 선거 이후</td><td>920</td></tr>
+<tr><td>F</td><td>2026.01~02</td><td>그록 논란</td><td>490</td></tr>
+<tr><td>G</td><td>2026.03~06</td><td>지방선거</td><td>960</td></tr>
+<tr><td>H</td><td>2026.07~11</td><td>지방선거 이후</td><td>864</td></tr>
+</table>
+
+<hr>
+
+<h2 id="trend">03. 월별 보도량 변화</h2>
+
+<img src="images/monthly_news_trend.png" width="100%"
+alt="월별 뉴스 보도량">
+
+<img src="images/monthly_mention_rate.png" width="100%"
+alt="딥페이크 직접 언급 비율">
+
+<p>
+2024년 8~9월 딥페이크 관련 기사량이 급증하였다.
+성범죄 공론화 시기에 핵심 분석 기사가 집중된다는 점에서
+사회적 사건과 언론의 관심 변화 사이의 관련성을 살펴볼 수 있다.
+</p>
+
+<hr>
+
+<h2 id="keyword">04. 시기별 핵심 키워드</h2>
+
+<p>
+시기별 기사량이 서로 다르므로 단순 등장 횟수가 아니라
+전체 추출 단어 10,000개당 등장 빈도를 비교하였다.
+</p>
+
+<h3>성범죄와 예방 담론</h3>
+<img src="images/crime_prevention.png" width="100%">
+
+<p>
+성범죄의 상대빈도는 A 시기 16.43에서
+B 시기 195.65로 증가하였다.
+예방의 상대빈도는 C 시기에 100.79로 가장 높았다.
+이는 피해와 범죄 보도에 이어 예방 및 대응 관련 보도가
+중요하게 나타났음을 보여준다.
+</p>
+
+<h3>그록 논란</h3>
+<img src="images/grok_discourse.png" width="100%">
+
+<p>
+그록의 상대빈도는 F 시기에 148.44로 증가하였다.
+실제 기사 검토를 통해 xAI의 생성형 AI 서비스 그록을
+이용한 성적 이미지 생성 논란과 연결된 맥락을 확인하였다.
+</p>
+
+<h3>선거 담론</h3>
+<img src="images/election_discourse.png" width="100%">
+
+<p>
+대선 관련 어휘는 D 시기에, 지방선거 관련 어휘는
+G 시기에 두드러졌다.
+딥페이크가 성범죄뿐만 아니라 허위정보 및
+선거 공정성과 관련된 문제로도 보도되었음을 확인하였다.
+</p>
+
+<hr>
+
+<h2 id="ngram">05. N-gram 분석</h2>
+
+<p>
+N-gram은 연속된 단어의 조합을 분석하는 방법이다.
+본 연구에서는 두 단어의 조합인 Bigram을 활용하였다.
+</p>
+
+<table border="1" cellpadding="10" width="100%">
+<tr bgcolor="#EAF0F7">
+<th>시기</th><th>주요 단어 조합</th><th>등장 횟수</th>
+</tr>
+<tr><td>A</td><td>딥페이크 + 기술</td><td>200</td></tr>
+<tr><td>B</td><td>딥페이크 + 성범죄</td><td>3,789</td></tr>
+<tr><td>C</td><td>딥페이크 + 성범죄</td><td>1,079</td></tr>
+<tr><td>D</td><td>후보 + 딥페이크</td><td>50</td></tr>
+<tr><td>E</td><td>딥페이크 + 탐지</td><td>47</td></tr>
+<tr><td>F</td><td>그록 + 딥페이크</td><td>35</td></tr>
+<tr><td>G</td><td>선거 + 딥페이크</td><td>51</td></tr>
+<tr><td>H</td><td>캠프 + 딥페이크</td><td>58</td></tr>
+</table>
+
+<p>
+위 표는 각 시기의 사회적 맥락과 연결되는
+대표적인 단어 조합을 선별한 것이다.
+전체 순위의 1위만을 나타낸 것은 아니다.
+</p>
+
+<p><a href="data/deepfake_bigram_top15.csv">
+시기별 N-gram 전체 결과 다운로드</a></p>
+
+<hr>
+
+<h2 id="word2vec">06. Word2Vec 분석</h2>
+
+<p>
+Word2Vec은 유사한 문맥에서 등장하는 단어를
+벡터로 표현하는 방법이다.
+동일한 8개 시기를 대상으로 각각 모델을 학습하고
+딥페이크와 유사한 문맥의 단어를 확인하였다.
+</p>
+
+<table border="1" cellpadding="10" width="100%">
+<tr bgcolor="#EAF0F7">
+<th>시기</th><th>상위 1위</th><th>상위 2위</th><th>상위 3위</th>
+</tr>
+<tr><td>A</td><td>합성</td><td>활용</td><td>기술</td></tr>
+<tr><td>B</td><td>성범죄</td><td>합성</td><td>영상</td></tr>
+<tr><td>C</td><td>성범죄</td><td>합성</td><td>딥페</td></tr>
+<tr><td>D</td><td>합성</td><td>제작</td><td>해방</td></tr>
+<tr><td>E</td><td>합성</td><td>AI</td><td>여부</td></tr>
+<tr><td>F</td><td>이용</td><td>기술</td><td>인공지능</td></tr>
+<tr><td>G</td><td>영상</td><td>제작</td><td>배포</td></tr>
+<tr><td>H</td><td>아시아</td><td>합성</td><td>기술</td></tr>
+</table>
+
+<p>
+B와 C 시기에서는 성범죄가 가장 높은 순위에 나타났다.
+다만 일부 시기에는 연구 맥락으로 설명하기 어려운
+단어도 추출되었다. 시기마다 학습 기사량이 다르므로
+별도 모델의 유사도 수치를 직접 비교하지 않았으며,
+키워드 빈도 및 실제 기사와 함께 해석하였다.
+</p>
+
+<p><a href="data/word2vec_after_refinement.csv">
+Word2Vec 전체 분석 결과 다운로드</a></p>
+
+<hr>
+
+<h2 id="sentiment">07. 감정 분석 및 모델 검토</h2>
+
+<img src="images/sentiment_comparison.png" width="100%">
+
+<table width="100%" bgcolor="#EAF0F7" cellpadding="15">
+<tr align="center">
+<td><h1>2,400건</h1>감정 분석 표본</td>
+<td><h1>92.92%</h1>모델의 부정 분류 비율</td>
+<td><h1>50%</h1>검토 표본의 중립·혼합 비율</td>
+</tr>
+</table>
+
+<p>
+각 시기에서 300건씩 추출하여 한국어 BERT 기반
+긍정·부정 분류 모델을 적용하였다.
+</p>
+
+<p>
+총 40건의 기사를 AI 보조 방식으로 별도 검토한 결과,
+20건은 중립 또는 혼합으로 분류되었다.
+나머지 긍정·부정 비교 대상 20건 중 16건에서
+모델 결과와 검토 라벨이 일치하였다.
+</p>
+
+<p>
+이 모델은 중립 범주가 없으므로 객관적 범죄 보도도
+부정으로 분류할 수 있다.
+따라서 92.92%라는 결과를 언론의 부정적 태도나
+사회 전체의 감정으로 해석할 수 없다.
+80%의 제한적 일치율 역시 독립적인 정확도 검증 결과가 아니다.
+</p>
+
+<hr>
+
+<h2 id="context">08. 실제 기사와 사회적 맥락</h2>
+
+<h3>2024년 성범죄 공론화</h3>
+<p>
+매일신문(2024.08.28)의 성범죄 공론화 관련 보도와
+매일경제(2024.09.30)의 처벌 강화 관련 칼럼을 통해
+성범죄와 처벌 키워드의 등장 맥락을 확인하였다.
+</p>
+
+<h3>공론화 이후 예방 및 대응</h3>
+<p>
+대구신문(2024.10.10)의 청소년 성범죄 예방 관련 기고와
+새전북신문(2024.10.17)의 학교 예방교육 보도를 검토하였다.
+</p>
+
+<h3>2025년 대통령 선거</h3>
+<p>
+경기일보(2025.05.29)의 선거 관련 딥페이크 유포 고발
+보도를 통해 정치적 허위정보 문제를 확인하였다.
+</p>
+
+<h3>2026년 그록 논란</h3>
+<p>
+YTN(2026.01.10)과 이데일리(2026.01.25)의
+기사에서 그록의 성적 이미지 생성 논란 및
+이에 대한 플랫폼과 관계기관의 대응을 확인하였다.
+</p>
+
+<h3>2026년 지방선거</h3>
+<p>
+디지털타임스(2026.03.23)의 선거범죄 집중 단속 보도와
+내일신문(2026.03.11)의 딥페이크 탐지 기술 관련 보도를
+통해 지방선거 키워드의 등장 배경을 확인하였다.
+</p>
+
+<h3>지방선거 이후</h3>
+<p>
+선거캠프 관련 의혹을 다룬 기사와 AI 교육 캠프 기사를
+비교하였다. 동일한 단어인 '캠프'라도 문맥에 따라
+서로 다른 의미로 사용될 수 있음을 확인하였다.
+</p>
+
+<hr>
+
+<h2 id="conclusion">09. 연구 결론</h2>
+
+<ol>
+<li>2024년 성범죄 공론화 시기에 보도량이 집중되었다.</li>
+<li>공론화 이후 예방 및 대응 관련 어휘가 중요하게 나타났다.</li>
+<li>그록 논란과 선거 등 사회적 사건에 따라 보도 맥락이 달라졌다.</li>
+<li>단일 분석 도구만으로 담론 변화를 완전히 설명하기 어려웠다.</li>
+<li>텍스트 분석 결과를 실제 기사 맥락과 함께 해석하는 것이 중요하다.</li>
+</ol>
+
+<h3>연구의 한계</h3>
+<ul>
+<li>BIGKinds에서 제공하는 기사 본문은 대부분 200자 분량이다.</li>
+<li>형태소 분석에서 복합명사 분리와 불필요한 단어 추출 문제가 발생하였다.</li>
+<li>시기별 기사량 차이로 Word2Vec 학습 결과의 안정성이 다를 수 있다.</li>
+<li>이진 감정 분류 모델에는 중립 범주가 없다.</li>
+<li>사회적 사건과 보도 변화의 인과관계를 증명한 연구는 아니다.</li>
+</ul>
+
+<hr>
+
+<h2>10. 분석 자료</h2>
+
+<ul>
+<li><a href="data/monthly_comparison.csv">월별 기사량</a></li>
+<li><a href="data/period_summary.csv">시기별 기사 통계</a></li>
+<li><a href="data/keyword_comparison.csv">키워드 상대빈도</a></li>
+<li><a href="data/deepfake_bigram_top15.csv">N-gram 분석</a></li>
+<li><a href="data/word2vec_after_refinement.csv">Word2Vec 분석</a></li>
+<li><a href="data/sentiment_counts.csv">감정 분류 건수</a></li>
+<li><a href="data/sentiment_ratio.csv">감정 분류 비율</a></li>
+<li><a href="data/sentiment_validation_summary.csv">감정 분석 검토</a></li>
+</ul>
+
+<p>본 홈페이지는 연구 결과와 집계 데이터를 제공한다.
+기사 원문 데이터는 공개하지 않는다.</p>
+
+<hr>
+<p align="center">
+2026 디지털인문학응용 기말 프로젝트 | 최한나
+</p>
+
+</td></tr>
+</table>
+</body>
+</html>
